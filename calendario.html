@@ -37,6 +37,20 @@
         </section>
     </main>
 
+    <dialog id="reservaModal" class="modal">
+        <div class="modal-body">
+            <button id="cerrarModal" class="modal-close" aria-label="Cerrar">&times;</button>
+            <h2>Reservar fecha</h2>
+            <p class="modal-fecha" id="reservaFecha"></p>
+            <p class="modal-label">Alias de Mercado Pago</p>
+            <div class="alias-box">
+                <strong id="alias">quinchosantacruz</strong>
+                <button id="copiarAlias" type="button">Copiar</button>
+            </div>
+            <a id="enviarReserva" class="btn btn-whatsapp" target="_blank" rel="noopener">Enviar reserva por WhatsApp</a>
+        </div>
+    </dialog>
+
     <script src="js/calendar.js"></script>
 </body>
 </html>
