@@ -39,6 +39,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const modal = document.getElementById('reservaModal');
+    const copiarBtn = document.getElementById('copiarAlias');
+
+    const abrirReserva = (fecha, mensaje) => {
+        document.getElementById('reservaFecha').textContent = fecha;
+        document.getElementById('enviarReserva').href = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+        copiarBtn.textContent = 'Copiar';
+        modal.showModal();
+    };
+
+    copiarBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(document.getElementById('alias').textContent);
+            copiarBtn.textContent = 'Copiado';
+        } catch (error) {
+            copiarBtn.textContent = 'No se pudo copiar';
+        }
+    });
+
+    document.getElementById('cerrarModal').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+    });
+
     const renderCalendar = () => {
         calendarGrid.innerHTML = '';
         if (promoContainer) promoContainer.innerHTML = '';
@@ -127,8 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         mensaje = `Hola! Vengo por la promo de Agosto, quiero consultar para reservar el día ${fechaLegible}.`;
                     }
 
-                    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
-                    window.open(url, '_blank');
+                    abrirReserva(fechaLegible, mensaje);
                 });
             }
 
